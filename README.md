@@ -8,7 +8,7 @@
   <strong>A powerful Chrome extension that scrapes, previews, and downloads images from any website.</strong><br>
   Scroll to discover · Select what you want · Export as ZIP
 </p>
-
+ 
 <p align="center">
   <img src="https://img.shields.io/badge/manifest-v3-7c3aed?style=flat-square" alt="Manifest V3" />
   <img src="https://img.shields.io/badge/version-1.1.0-10b981?style=flat-square" alt="Version" />
