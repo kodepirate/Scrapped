@@ -9,6 +9,7 @@
   // === DOM Elements ===
   const startBtn = document.getElementById('startBtn');
   const stopBtn = document.getElementById('stopBtn');
+  const refreshBtn = document.getElementById('refreshBtn');
   const imageCount = document.getElementById('imageCount');
   const statusBar = document.getElementById('statusBar');
   const statusText = document.getElementById('statusText');
@@ -489,6 +490,33 @@
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closePreview();
+  });
+
+  // === Refresh / Reset ===
+  refreshBtn.addEventListener('click', async () => {
+    // Stop scraping if currently active
+    if (isActive && currentTabId) {
+      try {
+        await chrome.tabs.sendMessage(currentTabId, { type: 'STOP_SCRAPING' });
+      } catch (e) {}
+    }
+
+    // Reset local state
+    images.clear();
+    updateBadge();
+    updateSelectedCount();
+
+    // Clear grid UI
+    const cards = imageGrid.querySelectorAll('.image-card');
+    cards.forEach(card => card.remove());
+    checkEmpty();
+
+    // Reset UI controls
+    isActive = false;
+    currentTabId = null;
+    startBtn.disabled = false;
+    stopBtn.disabled = true;
+    setStatus('Ready to scrape');
   });
 
   // === Init ===
